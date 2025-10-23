@@ -7,6 +7,7 @@ import 'package:app_ventas/src/presentation/responsive/fractionally_sized_box_pa
 import 'package:app_ventas/src/presentation/responsive/layout_builder_page.dart';
 import 'package:app_ventas/src/presentation/responsive/media_query_page.dart';
 import 'package:app_ventas/src/presentation/responsive/orientation_builder_page.dart';
+import 'package:app_ventas/src/presentation/responsive/responsive_interface_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -26,7 +27,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      initialRoute: 'login',
+  initialRoute: 'login',
       routes: {
         'login': (BuildContext context) => LoginPage(),
         'register': (BuildContext context) => RegisterPage(),
@@ -36,8 +37,9 @@ class MyApp extends StatelessWidget {
         'layoutBuilder': (BuildContext context) => LayoutBuilderPage(),
         'orientation': (BuildContext context) => OrientationBuilderPage(),
         'expanded': (BuildContext context) => ExpandedFlexiblePage(),
-        'fractionally': (BuildContext context) => FractionallySizedBoxPage(),
+  'fractionally': (BuildContext context) => ResponsiveInterfacePage(),
         'aspect': (BuildContext context) => AspectRatioPage(),
+        'responsive-interface': (BuildContext context) => ResponsiveInterfacePage(),
       },
     );
   }

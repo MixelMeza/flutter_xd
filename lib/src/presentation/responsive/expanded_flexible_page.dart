@@ -6,35 +6,119 @@ class ExpandedFlexiblePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 18, 21, 23),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: Center(
-                  child: Container(
-                    constraints: const BoxConstraints(maxWidth: 500),
-                    padding: const EdgeInsets.all(24.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        CustomText(
-                          text: 'Expanded and Flexible',
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ],
+      backgroundColor: Colors.deepOrange[900],
+      appBar: AppBar(
+        title: const Text('Ejemplo Expanded & Flexible'),
+        backgroundColor: Colors.deepOrange,
+      ),
+      body: Center(
+        child: Container(
+          width: width * 0.8,
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.05,
+            vertical: height * 0.04,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text('Barra de progreso', style: TextStyle(fontSize: width * 0.05, fontWeight: FontWeight.bold)),
+              SizedBox(height: height * 0.02),
+              Row(
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: Container(
+                      height: height * 0.025,
+                      decoration: BoxDecoration(
+                        color: Colors.orange,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                     ),
                   ),
-                ),
+                  SizedBox(width: width * 0.02),
+                  Flexible(
+                    flex: 1,
+                    child: Container(
+                      height: height * 0.025,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[300],
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            );
-          },
+              SizedBox(height: height * 0.04),
+              Row(
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: Card(
+                      color: Colors.orange[100],
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      child: Stack(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(width * 0.03),
+                            child: Column(
+                              children: [
+                                Icon(Icons.star, color: Colors.orange, size: width * 0.08),
+                                SizedBox(height: height * 0.01),
+                                Text('Tarjeta 1', style: TextStyle(fontWeight: FontWeight.bold)),
+                              ],
+                            ),
+                          ),
+                          Positioned(
+                            right: 8,
+                            bottom: 8,
+                            child: Container(
+                              color: Colors.black.withOpacity(0.5),
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              child: const Text('flex: 2', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: width * 0.02),
+                  Flexible(
+                    flex: 1,
+                    child: Card(
+                      color: Colors.orange[50],
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      child: Stack(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(width * 0.03),
+                            child: Column(
+                              children: [
+                                Icon(Icons.star_border, color: Colors.orange, size: width * 0.08),
+                                SizedBox(height: height * 0.01),
+                                Text('Tarjeta 2', style: TextStyle(fontWeight: FontWeight.bold)),
+                              ],
+                            ),
+                          ),
+                          Positioned(
+                            right: 8,
+                            bottom: 8,
+                            child: Container(
+                              color: Colors.black.withOpacity(0.5),
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              child: const Text('flex: 1', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
